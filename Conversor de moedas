@@ -1,0 +1,67 @@
+import time
+
+taxa_dolar = 5.45       # 1 Dólar vale 5.45 Reais
+taxa_euro = 6.20        # 1 Euro vale 6.20 Reais
+taxa_iene = 0.035       # 1 Iene vale 0.035 Reais
+taxa_libra = 7.50       # 1 Libra Esterlina vale 7.50 Reais
+
+
+def separador():
+    print("=" * 40)
+
+
+def menu():
+    separador()
+    separador()
+    print("Escolha uma das opções para converter ")
+    print("[1] Real para Dólar")             ('[5] Dolar para real')
+    print("[2] Real para Euro")
+    print("[3] Real para Iene")
+    print("[4] Real para Libra esterlina")
+    print("[9] Sair")
+    separador()
+    separador()
+
+
+while True:
+    menu()
+    opcao = input("Escolha uma das opções: ")
+
+    if opcao == "1":
+        valor_str = input("Quanto em reais você quer converter para (DÓLAR)? ")
+        valor = float(valor_str.replace(',', '.'))
+        convertido = valor / taxa_dolar
+        print(f"Resultado: R$:{valor} Reais = US$ {convertido:.2f} Dólares")
+
+    elif opcao == '2':
+        valor_str = input('Quanto em reais você quer converter para (EURO)? ')
+        valor = float(valor_str.replace(',','.'))
+        convertido = valor / taxa_euro
+        print(f'Resultado: R${valor} Reais = € {convertido:.2f} Euro')
+
+    elif opcao == '3':
+        valor_str = float(input('Quantos reais você quer converter para (IENE)? '))
+        valor = float(valor_str.replace(',','.'))
+        convertido = valor / taxa_iene
+        print(f'Resultado R${valor} Reais = ¥ {convertido:.2f} Iene')
+
+    elif opcao == '4':
+        valor_str = float(input('Quantos reais você quer converter para (LIBRA)? '))
+        valor = float(valor_str.replece(',','.'))
+        convertido = valor / taxa_iene
+        print(f'Resultado R${valor} Reais = £ {convertido:.2f} Libra')
+        
+    elif opcao == '9':
+        print('Saindo...')
+        time.sleep(3)
+        break
+
+    else:
+        print('Escolha uma opção valida! ')
+        time.sleep(2)
+        continue
+
+    data_hora_atual = time.strftime('%d/%m/%Y %H:%M:%S')
+    print(f"(Conversão realizada em: {data_hora_atual})")
+    print("\nVoltando ao menu em 4 segundos...")
+    time.sleep(4)
