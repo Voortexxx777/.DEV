@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutMaster — Os dados mostram. Você decide com clareza.</title>
+<meta name="description" content="FutMaster: análise de partidas com IA, indicadores de mercado, bet slip e gestão de banca. Ferramenta de análise estatística de futebol. 18+. Jogue com responsabilidade.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%230c0f0d' stroke='%2334d17b' stroke-width='6'/><circle cx='63' cy='42' r='6' fill='%23f0a832'/><circle cx='42' cy='60' r='5' fill='%2334d17b'/></svg>">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__orb"></div>
+  <p class="loader__label">Carregando a esfera <span id="loaderPct">0%</span></p>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#topo">FUT<span>MASTER</span></a>
+  <nav class="nav__links" aria-label="Navegação principal">
+    <a href="#como-funciona">Como funciona</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#planos">Planos</a>
+    <a href="#jogo-responsavel">Jogo responsável</a>
+  </nav>
+  <div class="nav__right">
+    <span class="badge-18">18+</span>
+    <a class="btn btn--small" href="#cadastro">Criar conta grátis</a>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ============ 1. HERO CINEMATOGRÁFICA (canvas scrub) ============ -->
+<section class="hero" id="hero" aria-label="Apresentação cinematográfica">
+  <div class="hero__stage" id="heroStage">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <div class="hero__text hero__text--1" data-stage="1">
+      <p class="eyebrow">Análise estatística de futebol</p>
+      <h1 class="hero__title">FUT<span>MASTER</span></h1>
+      <p class="hero__sub">A engenharia de dados por trás de cada partida.</p>
+      <p class="hero__hint" aria-hidden="true">Role para explorar<span class="hero__hint-line"></span></p>
+    </div>
+
+    <div class="hero__text hero__text--2" data-stage="2">
+      <h2>De um lado, o couro.<br><em>O jogo como você sente.</em></h2>
+    </div>
+
+    <div class="hero__text hero__text--3" data-stage="3">
+      <h2>Do outro, os dados.<br><em>O jogo como ele é.</em></h2>
+      <p>Cada partida, desmontada camada por camada — xG, forma, mercado.</p>
+    </div>
+
+    <div class="hero__text hero__text--4" data-stage="4">
+      <h2>Atravesse o ruído.</h2>
+    </div>
+
+    <div class="hero__blackout" aria-hidden="true"></div>
+  </div>
+  <noscript>
+    <img src="assets/img/sec-studio-wide.webp" alt="Esfera conceitual: metade bola de futebol em couro, metade constelação de dados luminosos" style="width:100%;height:auto;display:block">
+  </noscript>
+</section>
+
+<!-- ============ 2. REVELAÇÃO / O PRODUTO ============ -->
+<section class="reveal-product dark" id="revelacao">
+  <div class="container">
+    <p class="eyebrow eyebrow--amber" data-reveal>Depois do núcleo</p>
+    <h2 class="display" data-reveal>Os dados mostram.<br><span class="grad">Você decide com clareza.</span></h2>
+    <p class="lead" data-reveal>O FutMaster transforma estatística bruta em leitura de jogo: análise de partidas com IA, indicadores de mercado e gestão de banca — em um só lugar. Sem promessa de resultado. Apostar envolve risco, sempre.</p>
+
+    <!-- Mockup do dashboard (representação estilizada do produto, em HTML real) -->
+    <div class="dash" data-reveal id="dashMock" role="img" aria-label="Representação estilizada do painel de análise do FutMaster">
+      <div class="dash__bar"><span></span><span></span><span></span><b>FutMaster · Análise de partida</b></div>
+      <div class="dash__grid">
+        <div class="dash__main">
+          <div class="dash__match">
+            <div class="team"><i class="crest crest--a"></i>Atlético Norte</div>
+            <span class="vs">×</span>
+            <div class="team"><i class="crest crest--b"></i>União Sul</div>
+          </div>
+          <div class="dash__chart" aria-hidden="true">
+            <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+              <polyline class="ln ln--green" points="0,95 40,88 80,70 120,74 160,52 200,58 240,38 280,30 320,24"/>
+              <polyline class="ln ln--amber" points="0,100 40,96 80,92 120,80 160,84 200,70 240,74 280,62 320,66"/>
+            </svg>
+            <div class="dash__chart-label"><span class="dot dot--green"></span>xG casa <span class="dot dot--amber"></span>xG fora</div>
+          </div>
+          <div class="dash__chips">
+            <span class="chip chip--green">1X2 · Casa <b>2.10</b></span>
+            <span class="chip chip--amber">Over 2.5 <b>1.85</b></span>
+            <span class="chip chip--red">Ambas marcam <b>1.62</b></span>
+          </div>
+        </div>
+        <aside class="dash__slip">
+          <h3>Bet slip</h3>
+          <div class="slip__row"><span>Casa vence</span><b class="pos">2.10</b></div>
+          <div class="slip__row"><span>Over 2.5 gols</span><b class="mid">1.85</b></div>
+          <div class="slip__foot">
+            <div class="slip__bank"><span>Banca</span>
+              <svg viewBox="0 0 90 24" aria-hidden="true"><polyline points="0,18 12,16 24,19 36,12 48,14 60,9 72,11 90,6"/></svg>
+            </div>
+            <p class="slip__note">Sugestão de stake pela sua gestão — nunca uma garantia.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <p class="foot-note" data-reveal>Interface ilustrativa, simplificada a partir do produto real.</p>
+  </div>
+</section>
+
+<!-- ============ 3. O PROBLEMA ============ -->
+<section class="problem dark" id="problema">
+  <div class="container">
+    <p class="eyebrow" data-reveal>O problema</p>
+    <h2 class="display" data-reveal>Apostar no escuro<br><em class="thin">ou apostar com dados.</em></h2>
+    <div class="problem__cols">
+      <figure class="pcard" data-reveal>
+        <div class="pcard__imgwrap"><img src="assets/img/sec-leather-macro.webp" alt="Macro do hemisfério de couro da esfera conceitual" loading="lazy" data-parallax></div>
+        <figcaption>
+          <h3>No escuro</h3>
+          <p>Palpite por impressão: a escalação decorada, o rumor, a fé no favorito. Sem registro, sem método, sem noção do próprio risco.</p>
+        </figcaption>
+      </figure>
+      <figure class="pcard" data-reveal>
+        <div class="pcard__imgwrap"><img src="assets/img/sec-data-constellation.webp" alt="Constelação de dados luminosos dentro da esfera conceitual" loading="lazy" data-parallax></div>
+        <figcaption>
+          <h3>Com dados</h3>
+          <p>Probabilidades estimadas, contexto de mercado e histórico da sua banca. O risco continua existindo — mas você o enxerga.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. COMO FUNCIONA ============ -->
+<section class="how dark" id="como-funciona">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Como funciona</p>
+    <h2 class="display" data-reveal>Três camadas entre<br>o dado bruto e a sua decisão.</h2>
+  </div>
+  <div class="how__steps container">
+    <article class="step" data-reveal>
+      <span class="step__num">01</span>
+      <div class="step__media"><img src="assets/img/sec-exploded.webp" alt="Vista explodida da esfera conceitual: camadas de dados se separando do couro" loading="lazy" data-zoom></div>
+      <h3>A IA lê a partida</h3>
+      <p>Modelos processam desempenho recente, xG, elencos e contexto para estimar probabilidades de cada mercado relevante.</p>
+    </article>
+    <article class="step" data-reveal>
+      <span class="step__num">02</span>
+      <div class="step__media step__media--chips">
+        <span class="chip chip--green big">Valor detectado</span>
+        <span class="chip chip--amber big">Preço justo</span>
+        <span class="chip chip--red big">Preço ruim</span>
+      </div>
+      <h3>Indicadores de mercado coloridos</h3>
+      <p>Cada odd é comparada à probabilidade estimada e recebe uma cor: verde, âmbar ou vermelho. Leitura em um segundo.</p>
+    </article>
+    <article class="step" data-reveal>
+      <span class="step__num">03</span>
+      <div class="step__media"><img src="assets/img/sec-core-light.webp" alt="Núcleo de luz entre os hemisférios da esfera conceitual" loading="lazy" data-zoom></div>
+      <h3>Valor esperado (EV)</h3>
+      <p>Quando o preço oferecido diverge da probabilidade estimada, o FutMaster sinaliza a distorção. Encontrar valor não é garantir acerto — é decidir melhor ao longo do tempo.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GALERIA (scrub horizontal) ============ -->
+<section class="gallery dark" id="galeria" aria-label="Galeria conceitual">
+  <div class="gallery__pin">
+    <div class="gallery__track" id="galleryTrack">
+      <figure><img src="assets/img/sec-studio-wide.webp" alt="Esfera conceitual completa no estúdio" loading="lazy"><figcaption>A esfera: metade jogo, metade dado</figcaption></figure>
+      <figure><img src="assets/img/sec-split-line.webp" alt="Fronteira entre couro e dados na esfera conceitual" loading="lazy"><figcaption>A fronteira entre sentir e saber</figcaption></figure>
+      <figure><img src="assets/img/sec-exploded.webp" alt="Camadas da esfera separadas em vista explodida" loading="lazy"><figcaption>Vista explodida: a engenharia interna</figcaption></figure>
+      <figure><img src="assets/img/sec-recompose.webp" alt="Esfera se recompondo com um brilho central" loading="lazy"><figcaption>Recomposição: dados viram leitura</figcaption></figure>
+      <figure><img src="assets/img/sec-dark-point.webp" alt="Ponto de luz em fundo escuro" loading="lazy"><figcaption>Clareza é um ponto de luz no escuro</figcaption></figure>
+    </div>
+  </div>
+  <p class="gallery__disclosure">Imagens conceituais geradas por IA (Higgsfield). A esfera é uma metáfora de dados — não um produto físico.</p>
+</section>
+
+<!-- ============ 5. RECURSOS ============ -->
+<section class="features dark" id="recursos">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Recursos</p>
+    <h2 class="display" data-reveal>Ferramentas de quem<br>leva decisão a sério.</h2>
+    <div class="features__grid">
+      <article class="fcard" data-reveal>
+        <h3>Bet slip inteligente</h3>
+        <p>Monte seleções com as probabilidades estimadas ao lado de cada odd e veja o impacto na sua exposição antes de confirmar em qualquer casa.</p>
+      </article>
+      <article class="fcard" data-reveal>
+        <h3>Tracking de bankroll</h3>
+        <p>Registre entradas e acompanhe a evolução da banca com histórico, ROI e drawdown — disciplina visível, semana a semana.</p>
+      </article>
+      <article class="fcard" data-reveal>
+        <h3>Alertas de valor</h3>
+        <p>Seja avisado quando um mercado que você acompanha entra em zona verde, sem passar o dia atualizando páginas.</p>
+      </article>
+      <article class="fcard" data-reveal>
+        <h3>Análise de partidas com IA</h3>
+        <p>Resumo objetivo de cada confronto: forma, xG, tendências e os mercados onde o modelo enxerga distorção de preço.</p>
+      </article>
+    </div>
+
+    <!-- Mockup bet slip / bankroll (HTML real) -->
+    <div class="bank" data-reveal role="img" aria-label="Representação estilizada do tracking de banca do FutMaster">
+      <div class="bank__head"><b>Sua banca</b><span>últimas 12 semanas</span></div>
+      <svg class="bank__chart" viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="bkg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(52,209,123,.35)"/><stop offset="1" stop-color="rgba(52,209,123,0)"/>
+        </linearGradient></defs>
+        <path class="bank__area" d="M0,120 60,112 120,124 180,98 240,104 300,84 360,92 420,74 480,80 540,60 600,66 640,52 L640,160 0,160 Z" fill="url(#bkg)"/>
+        <polyline class="bank__line" points="0,120 60,112 120,124 180,98 240,104 300,84 360,92 420,74 480,80 540,60 600,66 640,52"/>
+      </svg>
+      <p class="bank__note">Ilustração de interface. A curva sobe e desce: variância existe e nenhum indicador elimina o risco.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PLANOS ============ -->
+<section class="plans dark" id="planos">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Planos</p>
+    <h2 class="display" data-reveal>Comece grátis.<br>Evolua quando fizer sentido.</h2>
+    <!-- TODO: confirmar preços reais de Plus e PRO antes de publicar -->
+    <div class="plans__grid">
+      <article class="plan" data-reveal>
+        <h3>Free</h3>
+        <p class="plan__price">R$ 0<span>/mês</span></p>
+        <ul>
+          <li>3 análises de partida com IA por dia</li>
+          <li>Indicadores de mercado nas ligas principais</li>
+          <li>Bet slip básico</li>
+          <li>Registro manual de banca</li>
+        </ul>
+        <a class="btn btn--ghost" href="#cadastro">Criar conta grátis</a>
+      </article>
+      <article class="plan plan--featured" data-reveal>
+        <span class="plan__tag">Mais escolhido</span>
+        <h3>Plus</h3>
+        <p class="plan__price">R$ 29,90<span>/mês</span></p>
+        <ul>
+          <li>Análises ilimitadas com IA</li>
+          <li>Indicadores em todas as ligas cobertas</li>
+          <li>Alertas de valor personalizados</li>
+          <li>Tracking completo de bankroll (ROI, drawdown)</li>
+        </ul>
+        <a class="btn" href="#cadastro">Testar o Plus</a>
+      </article>
+      <article class="plan" data-reveal>
+        <h3>PRO</h3>
+        <p class="plan__price">R$ 59,90<span>/mês</span></p>
+        <ul>
+          <li>Tudo do Plus</li>
+          <li>EV detalhado por mercado e linha</li>
+          <li>Exportação de dados e histórico completo</li>
+          <li>Acesso antecipado a novos modelos</li>
+        </ul>
+        <a class="btn btn--ghost" href="#cadastro">Assinar o PRO</a>
+      </article>
+    </div>
+    <p class="foot-note" data-reveal>Nenhum plano promete lucro. O FutMaster é ferramenta de análise — a decisão e o risco são sempre seus.</p>
+  </div>
+</section>
+
+<!-- ============ 7. PROVA SOCIAL HONESTA ============ -->
+<section class="proof dark" id="confianca">
+  <div class="container">
+    <p class="eyebrow" data-reveal>Confiança</p>
+    <h2 class="display" data-reveal>Prova social, do jeito honesto.</h2>
+    <p class="lead" data-reveal>Você não vai encontrar aqui prints de banca explodindo nem influenciador comemorando “green”. Encontrará três compromissos:</p>
+    <div class="proof__grid">
+      <article class="proof-card" data-reveal>
+        <h3>Sem promessa de lucro</h3>
+        <p>Apostas envolvem risco real e resultado passado não garante resultado futuro. Qualquer site que diga o contrário está mentindo para você.</p>
+      </article>
+      <article class="proof-card" data-reveal>
+        <h3>Números sem maquiagem</h3>
+        <p>Não publicamos contagens infladas de usuários nem taxas de acerto seletivas. Métricas públicas, quando divulgadas, virão com metodologia.</p>
+      </article>
+      <article class="proof-card" data-reveal>
+        <h3>Depoimentos com consentimento</h3>
+        <p>Depoimentos reais de usuários serão publicados aqui com autorização e contexto — nunca inventados, nunca pagos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. JOGO RESPONSÁVEL (obrigatória) ============ -->
+<section class="responsible dark" id="jogo-responsavel">
+  <div class="container">
+    <div class="responsible__head" data-reveal>
+      <span class="badge-18 badge-18--big" aria-label="Proibido para menores de 18 anos">18+</span>
+      <h2 class="display">Jogo responsável</h2>
+    </div>
+    <div class="responsible__warn" data-reveal role="note">
+      <p><strong>Jogar pode causar dependência. Aposte com responsabilidade.</strong></p>
+      <p>Apostar não é fonte de renda nem alternativa de investimento. Perder faz parte do jogo: nunca aposte o que você não pode perder. Apostas podem causar prejuízos financeiros e emocionais a você e à sua família.</p>
+    </div>
+    <div class="responsible__grid">
+      <div data-reveal>
+        <h3>O que o FutMaster é — e o que não é</h3>
+        <p>O FutMaster é uma ferramenta de análise estatística. Não somos casa de apostas, não recebemos apostas e nenhum indicador — verde, âmbar ou vermelho — garante resultado. Este site é destinado exclusivamente a maiores de 18 anos.</p>
+      </div>
+      <div data-reveal>
+        <h3>Precisa de ajuda?</h3>
+        <ul class="responsible__links">
+          <li><a href="https://www.gov.br/fazenda/pt-br/assuntos/apostas" target="_blank" rel="noopener">Autoexclusão e regras oficiais — Ministério da Fazenda (SPA)</a></li>
+          <li><a href="https://www.jogadoresanonimos.com.br" target="_blank" rel="noopener">Jogadores Anônimos — apoio gratuito e sigiloso</a></li>
+          <li><a href="https://cvv.org.br" target="_blank" rel="noopener">CVV — apoio emocional, ligue 188</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note" data-reveal>Advertências em conformidade com a Portaria SPA/MF nº 1.964/2026 e com a Portaria Interministerial nº 73/2026, que veda comunicações que induzam à aposta como caminho garantido de ganho.</p>
+  </div>
+</section>
+
+<!-- ============ 9. CTA FINAL ============ -->
+<section class="cta dark" id="cadastro">
+  <div class="cta__glow" aria-hidden="true"><img src="assets/img/sec-dark-point.webp" alt="" loading="lazy"></div>
+  <div class="container">
+    <h2 class="display" data-reveal>Pronto para ver o jogo<br><span class="grad">com as luzes acesas?</span></h2>
+    <p class="lead" data-reveal>Crie sua conta gratuita e explore as análises de hoje. Sem cartão de crédito, sem contagem regressiva — o futebol continua aí amanhã.</p>
+    <!-- TODO: apontar para a URL real de cadastro do app -->
+    <a class="btn btn--big" href="#topo" data-reveal>Criar conta grátis</a>
+    <p class="foot-note" data-reveal>18+ · Jogar pode causar dependência. Aposte com responsabilidade.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer dark">
+  <div class="container footer__grid">
+    <div>
+      <p class="nav__brand">FUT<span>MASTER</span></p>
+      <p class="footer__small">Análise estatística de futebol. Ferramenta de apoio à decisão — não somos casa de apostas.</p>
+    </div>
+    <div class="footer__small">
+      <p>© 2026 FutMaster · <span class="badge-18">18+</span></p>
+      <p>Imagens conceituais e vídeo desta página gerados por IA (Higgsfield).</p>
+      <p>Jogar pode causar dependência. Aposte com responsabilidade.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
